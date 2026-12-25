@@ -1,0 +1,476 @@
+/* ============================================================
+   雾溪县寻人信息网 · 2008 原版 1:1 纯净复刻样式
+   严格参照原片 ep02 / ep21 / ep22 / ep24 界面比例与配色
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #F4F5F7;
+  color: #222222;
+  font-family: "SimSun", "宋体", "NSimSun", serif;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+a {
+  color: #003399;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #CC0000;
+  text-decoration: underline;
+}
+
+.page-container {
+  width: 780px;
+  max-width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: #FFFFFF;
+  border-left: 1px solid #C6D3E3;
+  border-right: 1px solid #C6D3E3;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 顶部深蓝渐变横幅（严格复刻 ep21_0452 & ep21_0516） */
+.site-header {
+  background: linear-gradient(180deg, #2D5C9B 0%, #1F4C89 55%, #194078 100%);
+  color: #FFFFFF;
+  padding: 15px 22px 13px;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  line-height: 1.25;
+}
+
+.site-header h1 a {
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.site-header .subtitle {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  color: #DCE8F8;
+  letter-spacing: 1px;
+}
+
+/* 浅灰蓝导航条 */
+.site-nav {
+  background: #E9F0F8;
+  border-top: 1px solid #4A78B5;
+  border-bottom: 1px solid #BDD0E6;
+  padding: 6px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13.5px;
+}
+
+.site-nav a {
+  color: #1A3F73;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+  color: #CC0000;
+  text-decoration: underline;
+}
+
+/* 当前位置 + 会员区 */
+.sub-bar {
+  padding: 8px 20px;
+  border-bottom: 1px dotted #C8C8C8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #444444;
+}
+
+.member-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #333333;
+}
+
+.member-bar a {
+  color: #1A3F73;
+}
+
+/* 主体容器 */
+.main-body {
+  flex: 1;
+  padding: 20px 26px 28px;
+}
+
+/* 首页 / 栏目列表 */
+.section-box {
+  border: 1px solid #C2D3E6;
+  margin-bottom: 18px;
+  background: #FFFFFF;
+}
+
+.section-hd {
+  background: #EDF3FA;
+  border-bottom: 1px solid #C2D3E6;
+  padding: 6px 12px;
+  font-size: 13.5px;
+  font-weight: bold;
+  color: #1A3F73;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-hd .more {
+  font-size: 12px;
+  font-weight: normal;
+}
+
+.notice-ul {
+  list-style: none;
+  margin: 0;
+  padding: 6px 14px;
+}
+
+.notice-ul li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 2px;
+  border-bottom: 1px dotted #D8D8D8;
+  font-size: 13.5px;
+}
+
+.notice-ul li:last-child {
+  border-bottom: none;
+}
+
+.notice-ul .dot {
+  color: #1A3F73;
+  margin-right: 6px;
+}
+
+.notice-ul .dt {
+  color: #777777;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.empty-tip {
+  padding: 28px 14px;
+  text-align: center;
+  color: #777777;
+  font-size: 13px;
+}
+
+/* 1:1 寻人启事正文页（严格对照 ep21_0516 & ep21_0549） */
+.notice-title {
+  text-align: center;
+  color: #CC0000;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 8px;
+  margin: 4px 0 8px;
+}
+
+.notice-meta {
+  text-align: center;
+  font-size: 12px;
+  color: #777777;
+  margin-bottom: 20px;
+}
+
+.notice-main {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  margin-bottom: 22px;
+}
+
+.photo-box {
+  flex: 0 0 144px;
+  width: 144px;
+  height: 184px;
+  background: #F2F2F2;
+  border: 1px solid #CCCCCC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888888;
+  font-size: 13px;
+  overflow: hidden;
+}
+
+.photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.notice-text {
+  flex: 1;
+  font-size: 14.5px;
+  line-height: 2;
+  color: #111111;
+}
+
+.notice-text p {
+  margin: 0 0 6px;
+}
+
+.contact-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 13.5px;
+}
+
+.contact-table th,
+.contact-table td {
+  border: 1px solid #C5D4E4;
+  padding: 7px 12px;
+  text-align: left;
+}
+
+.contact-table th {
+  width: 112px;
+  background: #EEF4FA;
+  color: #1A3F73;
+  font-weight: normal;
+}
+
+/* 1:1 会员注册 / 登录 / 发布信息 表单框（严格对照 ep21_0452 & ep21_0484） */
+.form-panel {
+  border: 1px solid #B9CBE0;
+  background: #FFFFFF;
+  max-width: 680px;
+  margin: 4px auto 12px;
+}
+
+.form-panel-hd {
+  background: #EAF1FA;
+  border-bottom: 1px solid #C4D4E6;
+  padding: 7px 12px;
+  font-size: 13.5px;
+  color: #1A3F73;
+  font-weight: normal;
+}
+
+.form-panel-bd {
+  padding: 18px 24px 22px;
+}
+
+.form-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+
+.form-label {
+  flex: 0 0 92px;
+  text-align: right;
+  padding-top: 3px;
+  color: #222222;
+  font-size: 13.5px;
+}
+
+.form-field {
+  flex: 1;
+}
+
+.xp-input {
+  height: 24px;
+  border: 1px solid #8DA5C2;
+  padding: 2px 5px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #111111;
+  background: #FFFFFF;
+}
+
+.xp-input.w-sm { width: 64px; }
+.xp-input.w-md { width: 175px; }
+.xp-input.w-lg { width: 225px; }
+.xp-input.w-code { width: 88px; }
+.xp-input.readonly { background: #EAEAEA; }
+
+.xp-textarea {
+  width: 100%;
+  max-width: 480px;
+  height: 125px;
+  border: 1px solid #8DA5C2;
+  padding: 5px 6px;
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #111111;
+  resize: vertical;
+}
+
+.xp-btn {
+  display: inline-block;
+  min-width: 72px;
+  height: 26px;
+  padding: 0 14px;
+  background: linear-gradient(180deg, #FBFBFB 0%, #E3E7EE 100%);
+  border: 1px solid #7C92B0;
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #111111;
+  cursor: pointer;
+}
+
+.xp-btn:hover {
+  background: linear-gradient(180deg, #FFFFFF 0%, #D5E2F2 100%);
+  border-color: #3C6EA8;
+}
+
+.captcha-img {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 82px;
+  height: 24px;
+  margin-left: 6px;
+  vertical-align: middle;
+  border: 1px solid #B0B0B0;
+  background:
+    repeating-linear-gradient(-45deg, #EFEBD8, #EFEBD8 3px, #E2DAC2 3px, #E2DAC2 6px);
+  color: #6B2418;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: bold;
+  font-size: 15px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.form-msg {
+  margin-top: 10px;
+  margin-left: 100px;
+  font-size: 13px;
+  color: #CC0000;
+}
+
+/* 我发布的信息管理表 */
+.manage-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.manage-table th,
+.manage-table td {
+  border: 1px solid #C5D4E4;
+  padding: 7px 10px;
+  text-align: left;
+}
+
+.manage-table th {
+  background: #EEF4FA;
+  color: #1A3F73;
+}
+
+/* 联系我们 */
+.contact-info {
+  font-size: 13.5px;
+  line-height: 2;
+  padding: 6px 4px;
+}
+
+/* 简洁页脚 */
+.site-footer {
+  margin-top: auto;
+  border-top: 1px dotted #CCCCCC;
+  padding: 12px 20px 14px;
+  text-align: center;
+  font-size: 12px;
+  color: #666666;
+}
+
+.fan-note {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #AAAAAA;
+}
+
+/* 403 页面 */
+.err-403 {
+  padding: 16px 8px;
+  font-family: "Times New Roman", "SimSun", serif;
+}
+
+.err-403 h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  border-bottom: 1px solid #CCCCCC;
+  padding-bottom: 6px;
+}
+
+/* 手机端自适应 */
+@media (max-width: 640px) {
+  .page-container {
+    border-left: none;
+    border-right: none;
+  }
+  .site-header {
+    padding: 12px 14px;
+  }
+  .site-header h1 {
+    font-size: 21px;
+  }
+  .site-nav,
+  .sub-bar {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .main-body {
+    padding: 14px 14px 22px;
+  }
+  .notice-main {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .form-panel-bd {
+    padding: 14px 12px;
+  }
+  .form-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .form-label {
+    flex: none;
+    text-align: left;
+  }
+  .xp-input.w-md,
+  .xp-input.w-lg {
+    width: 100%;
+  }
+  .form-msg {
+    margin-left: 0;
+  }
+}

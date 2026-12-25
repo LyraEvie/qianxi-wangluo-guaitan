@@ -1,0 +1,443 @@
+@font-face{
+  font-family:'WQY Bitmap Song';
+  src:url('../fonts/WenQuanYi-Bitmap-Song-12px.ttf') format('truetype');
+  font-display:swap;
+}
+@font-face{
+  font-family:'FusionPixel';
+  src:url('../fonts/fusion-pixel-12px-monospaced-zh_hans.ttf') format('truetype');
+  font-display:swap;
+}
+
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  margin:0;
+  background:#2f5fa8;
+  background-image:linear-gradient(180deg,#3d72bc 0%,#27529a 55%,#1d3f7e 100%);
+  font-family:Tahoma,'SimSun','宋体',sans-serif;
+  font-size:12px;
+  color:#000;
+  overflow:hidden;
+}
+
+/* ============ IE6 外壳 ============ */
+#ie-shell{
+  display:flex;
+  flex-direction:column;
+  width:min(1200px,calc(100vw - 14px));
+  height:calc(100vh - 14px);
+  margin:7px auto;
+  background:#d4d0c8;
+  border:2px solid #0a246a;
+  box-shadow:0 6px 28px rgba(0,0,0,.45);
+  overflow:hidden;
+}
+.ie-titlebar{
+  height:26px;
+  flex:0 0 26px;
+  display:flex;
+  align-items:center;
+  padding:0 4px;
+  color:#fff;
+  font:bold 12px/26px Tahoma,'SimSun',sans-serif;
+  background:linear-gradient(90deg,#0a246a 0%,#17509b 55%,#7fb4ea 100%);
+  user-select:none;
+}
+.ie-titlebar-icon{
+  width:16px;height:16px;margin-right:5px;flex:0 0 16px;
+  background:#2f6fc0;
+  border:1px solid #cfe0f7;
+  border-radius:3px;
+  box-shadow:inset 0 0 0 2px #7fb4ea;
+}
+#ie-title{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px;}
+.ie-winbtns{display:flex;gap:2px;}
+.ie-winbtns b{
+  display:inline-block;width:19px;height:18px;line-height:17px;text-align:center;
+  background:#d4d0c8;color:#000;border:1px solid #fff;border-right-color:#666;border-bottom-color:#666;
+  font:bold 12px/17px Tahoma,sans-serif;
+}
+.ie-menubar{
+  flex:0 0 22px;height:22px;display:flex;align-items:center;gap:14px;
+  padding:0 8px;background:#d4d0c8;color:#000;font:12px/22px 'SimSun','宋体',sans-serif;
+  border-bottom:1px solid #a09c92;
+  user-select:none;white-space:nowrap;
+}
+.ie-toolbar{
+  flex:0 0 38px;height:38px;display:flex;align-items:center;gap:2px;
+  padding:2px 4px;background:#d4d0c8;border-bottom:1px solid #a09c92;overflow:hidden;
+}
+.tb-btn{
+  display:inline-flex;align-items:center;gap:4px;height:30px;padding:2px 7px;
+  background:#d4d0c8;border:1px solid transparent;color:#000;
+  font:12px/1 'SimSun','宋体',sans-serif;cursor:pointer;white-space:nowrap;
+}
+.tb-btn:hover{border:1px solid #fff;border-right-color:#777;border-bottom-color:#777;background:#e6e3da;}
+.tb-btn:active{border:1px solid #777;border-right-color:#fff;border-bottom-color:#fff;background:#c8c4ba;}
+.tb-btn.tb-disabled{color:#888;cursor:default;pointer-events:none;}
+.tb-ico{font:14px/16px Tahoma,'Segoe UI Symbol',sans-serif;color:#2e5c9a;min-width:14px;text-align:center;}
+.tb-sep{width:1px;height:24px;background:#a09c92;border-right:1px solid #fff;margin:0 3px;flex:0 0 1px;}
+.ie-addressbar{
+  flex:0 0 32px;height:32px;display:flex;align-items:center;gap:4px;
+  padding:2px 6px;background:#d4d0c8;border-bottom:1px solid #a09c92;
+}
+.ie-addressbar label{color:#000;white-space:nowrap;font:12px 'SimSun','宋体',sans-serif;}
+.ie-page-ico{
+  width:16px;height:16px;flex:0 0 16px;background:#fff;border:1px solid #6b7f9e;position:relative;
+}
+.ie-page-ico::after{content:'';position:absolute;left:3px;top:3px;width:8px;height:8px;border:1px solid #3c71b8;border-top-width:2px;}
+#url-input{
+  flex:1;height:22px;border:2px inset #d4d0c8;background:#fff;color:#000;
+  padding:1px 5px;font:12px/18px 'SimSun','宋体',monospace;outline:none;min-width:120px;
+}
+#url-input:focus{background:#ffffe1;}
+#btn-go{
+  height:22px;padding:0 10px;background:#d4d0c8;border:1px solid #fff;border-right-color:#555;border-bottom-color:#555;
+  font:12px 'SimSun','宋体',sans-serif;cursor:pointer;
+}
+#btn-go:active{border-color:#555 #fff #fff #555;}
+.ie-links{color:#333;margin-left:4px;white-space:nowrap;}
+.ie-viewport{
+  flex:1 1 auto;min-height:0;background:#fff;overflow:auto;position:relative;
+  border:2px inset #d4d0c8;outline:none;
+}
+.ie-statusbar{
+  flex:0 0 22px;height:22px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 6px;background:#d4d0c8;border-top:1px solid #fff;color:#000;font:12px/22px 'SimSun','宋体',sans-serif;
+}
+.status-zone{display:inline-flex;align-items:center;gap:4px;padding:0 8px;border:1px inset #d4d0c8;height:18px;line-height:16px;}
+.zone-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#35a43b;border:1px solid #1d6f22;}
+
+/* ============ 老网页内容区 ============ */
+.legacy-page{
+  width:960px;
+  min-height:100%;
+  margin:0 auto;
+  background:#fff;
+  color:#000;
+  font-family:'WenQuanYi Bitmap Song','SimSun','宋体',serif;
+  font-size:12px;
+  line-height:18px;
+  padding:0;
+}
+.legacy-page a{color:#0000cc;text-decoration:underline;cursor:pointer;}
+.legacy-page a:hover{color:#cc0000;}
+.legacy-page a[data-href]{cursor:pointer;}
+.legacy-page img{max-width:100%;}
+.legacy-page table{font-size:12px;}
+.legacy-page input,.legacy-page textarea,.legacy-page button{font-family:inherit;font-size:12px;}
+.legacy-page p{margin:0 0 8px;}
+.legacy-page .dlg-btn{
+  display:inline-block;padding:1px 10px;border:1px solid #7f9db9;background:#eef4ff;color:#003399;
+  cursor:pointer;font:12px/18px 'SimSun','宋体',serif;
+}
+.legacy-page.iframe-page{width:100%;height:100%;min-height:100%;padding:0;margin:0;background:#fff;}
+.legacy-page iframe.wuxi-frame{display:block;width:100%;height:calc(100vh - 178px);min-height:540px;border:0;background:#fff;}
+
+/* 老式滚动条 */
+.ie-viewport::-webkit-scrollbar,.drawer::-webkit-scrollbar{width:16px;height:16px;}
+.ie-viewport::-webkit-scrollbar-track{background:#f0f0f0;border-left:1px solid #d4d0c8;}
+.ie-viewport::-webkit-scrollbar-thumb{background:#d4d0c8;border:1px solid #fff;border-right-color:#777;border-bottom-color:#777;}
+.drawer::-webkit-scrollbar-thumb{background:#c8c4b8;border:1px solid #fff;border-right-color:#777;border-bottom-color:#777;}
+
+/* IE 错误页 */
+.ie-error{width:920px;margin:20px auto;padding:0;font-family:'SimSun','宋体',serif;}
+.ie-error .err-head{background:#eef4ff;border-bottom:2px solid #2f5f9e;padding:8px 12px;font:bold 18px/26px 'SimSun',serif;color:#003399;}
+.ie-error .err-body{padding:18px 14px;line-height:22px;}
+.ie-error .err-url{font-family:monospace;background:#f5f5f5;border:1px solid #ddd;padding:2px 6px;}
+.ie-error ul{margin:10px 0 0 20px;padding:0;}
+
+/* ============ 右侧档案索抽屉 ============ */
+.index-toggle{
+  position:fixed;right:16px;bottom:14px;z-index:1200;
+  height:30px;padding:0 14px;background:#ece9d8;color:#0a246a;
+  border:2px solid #fff;border-right-color:#555;border-bottom-color:#555;
+  font:bold 12px 'SimSun','宋体',sans-serif;cursor:pointer;
+  box-shadow:2px 2px 0 rgba(0,0,0,.35);
+}
+.index-toggle:active{border-color:#555 #fff #fff #555;}
+.index-toggle:hover{background:#fffbe0;}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;z-index:1100;width:370px;max-width:92vw;
+  display:flex;flex-direction:column;
+  background:#ece9d8;border-left:2px solid #0a246a;
+  box-shadow:-6px 0 22px rgba(0,0,0,.4);
+  transform:translateX(105%);transition:transform .18s ease-out;
+}
+.drawer.open{transform:translateX(0);}
+.drawer-head{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+  padding:8px 8px 8px 12px;color:#fff;
+  background:linear-gradient(90deg,#0a246a,#3a6ea5);
+  font-family:'SimSun','宋体',sans-serif;
+}
+.drawer-head strong{display:block;font-size:14px;line-height:20px;}
+.drawer-head span{display:block;font-size:11px;opacity:.9;}
+#drawer-close{
+  width:24px;height:22px;background:#d4d0c8;border:1px solid #fff;border-right-color:#555;border-bottom-color:#555;
+  font:bold 14px/18px Tahoma,sans-serif;cursor:pointer;color:#000;
+}
+.drawer-hint{flex:0 0 auto;padding:7px 10px;background:#fffbe6;border-bottom:1px solid #d6cfb8;color:#333;line-height:17px;font:12px 'SimSun','宋体',sans-serif;}
+.drawer-body{flex:1 1 auto;overflow:auto;padding:8px 10px 40px;}
+.drawer-group{margin-bottom:10px;}
+.drawer-group > summary{
+  cursor:pointer;list-style:none;margin:0 0 4px;padding:3px 6px;background:#d6e4f7;color:#0a246a;border-left:4px solid #2f5f9e;
+  font:bold 12px/18px 'SimSun','宋体',sans-serif;user-select:none;
+}
+.drawer-group > summary::-webkit-details-marker{display:none;}
+.drawer-group > summary::before{content:'▸ ';color:#2f5f9e;}
+.drawer-group[open] > summary::before{content:'▾ ';}
+.drawer-group > summary:hover{background:#eaf2ff;}
+.dg-list{padding:0 0 2px;}
+.drawer-page{
+  display:block;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;
+  padding:4px 6px;border-bottom:1px dotted #c9c3b2;color:#111;font:12px/17px 'SimSun','宋体',sans-serif;
+}
+.drawer-page:hover{background:#fff7cc;}
+.drawer-page.active{background:#0a246a;color:#fff;}
+.drawer-page .dp-site{display:inline-block;min-width:62px;color:#0b4da0;font-weight:bold;margin-right:5px;}
+.drawer-page.active .dp-site{color:#ffe98a;}
+.drawer-page .dp-title{color:inherit;}
+.drawer-home-btn{
+  display:block;width:100%;margin:0 0 10px;padding:6px 8px;text-align:left;
+  background:#fff;border:1px solid #7f9db9;color:#003399;font:bold 12px 'SimSun','宋体',sans-serif;cursor:pointer;
+}
+.drawer-home-btn:hover{background:#eef4ff;}
+
+/* ============ 档案首页 ============ */
+.archive-home{padding:0 0 28px;font-family:'WenQuanYi Bitmap Song','SimSun','宋体',serif;}
+.ah-top{
+  background:linear-gradient(180deg,#0a246a 0%,#1e4f95 60%,#3a72b8 100%);
+  color:#fff;padding:18px 24px 16px;border-bottom:4px solid #ffb400;
+}
+.ah-top .ah-kicker{font:12px/18px 'SimSun',serif;color:#ffe68a;letter-spacing:1px;}
+.ah-top h1{margin:4px 0 6px;font:bold 28px/1.25 'SimSun','宋体',serif;letter-spacing:2px;}
+.ah-top p{margin:0;font:12px/20px 'SimSun','宋体',serif;color:#dce9ff;}
+.ah-nav{background:#d6e4f7;border-bottom:1px solid #8ba7c7;padding:5px 24px;color:#0a246a;font:12px/18px 'SimSun',serif;}
+.ah-nav b{color:#b00000;}
+.ah-body{padding:14px 24px 0;}
+.ah-welcome{
+  background:#fffbe6;border:1px solid #e5c35b;padding:9px 12px;color:#333;line-height:20px;
+}
+.ah-welcome b{color:#a33;}
+.ah-action-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;}
+.ah-big-btn{
+  display:inline-block;padding:7px 14px;background:#eef4ff;border:2px solid #7f9db9;color:#003399;
+  font:bold 13px/18px 'SimSun',serif;text-decoration:none;cursor:pointer;
+}
+.ah-big-btn:hover{background:#fff;border-color:#2f5f9e;color:#b00000;}
+.ah-big-btn.red{background:#fff0f0;border-color:#c98a8a;color:#a00000;}
+.ah-section-title{
+  margin:18px 0 8px;padding:4px 0;border-bottom:2px solid #2f5f9e;
+  font:bold 16px/22px 'SimSun',serif;color:#0a246a;
+}
+.ah-group{margin:0 0 14px;}
+.ah-group h3{
+  margin:0 0 5px;padding:3px 8px;background:#eef4ff;border-left:4px solid #2f5f9e;
+  font:bold 13px/20px 'SimSun',serif;color:#003399;
+}
+.ah-links{display:flex;flex-wrap:wrap;gap:4px 6px;}
+.ah-link{
+  display:inline-block;padding:2px 7px;background:#fff;border:1px solid #c7d3e3;color:#0000cc;
+  font:12px/18px 'SimSun',serif;text-decoration:none;cursor:pointer;
+}
+.ah-link:hover{background:#ffffe0;border-color:#7f9db9;color:#c00000;}
+.ah-link small{color:#777;font-size:11px;margin-left:3px;}
+.ah-foot{margin-top:22px;padding-top:10px;border-top:1px dashed #bbb;color:#777;line-height:18px;}
+.ah-stats{float:right;color:#0a246a;font-weight:normal;font-size:12px;}
+
+/* 首页里的小提示条 */
+.ah-tip{font-size:12px;color:#666;margin:2px 0 0;}
+
+/* 窄屏时让 IE 窗口占满 */
+@media (max-width:1040px){
+  #ie-shell{width:calc(100vw - 8px);height:calc(100vh - 8px);margin:4px auto;}
+  .tb-btn span:last-child{display:none;}
+  .tb-btn{padding:2px 5px;}
+  .legacy-page{width:100%;}
+}
+
+/* ============ 纯网页模式（不仿 IE 外壳） ============ */
+html,body.plain-site{height:auto;min-height:100%;}
+body.plain-site{overflow:auto;background:#fff;}
+.site-viewport{display:block;min-height:100vh;background:#fff;outline:none;}
+.floating-btn{
+  position:fixed;z-index:1200;display:inline-block;height:30px;line-height:26px;padding:0 12px;
+  background:#ece9d8;color:#0a246a;border:2px solid #fff;border-right-color:#555;border-bottom-color:#555;
+  font:bold 12px 'SimSun','宋体',sans-serif;text-decoration:none;cursor:pointer;
+  box-shadow:2px 2px 0 rgba(0,0,0,.35);
+}
+.floating-btn:hover{background:#fffbe0;color:#000;}
+.floating-home{left:14px;bottom:14px;}
+.legacy-page.iframe-page{min-height:100vh;height:100vh;}
+.legacy-page iframe.wuxi-frame{height:100vh;min-height:640px;}
+body.plain-site .legacy-page{box-shadow:0 0 0 1px #eee;}
+body.plain-site .archive-home{width:100%;}
+
+/* ============ 观看模式按钮 / 模式选择页 ============ */
+.mode-toggle{
+  position:fixed;right:128px;bottom:14px;z-index:1200;
+  height:30px;padding:0 14px;background:#fff3cf;color:#7a3a00;
+  border:2px solid #fff;border-right-color:#8a6a2a;border-bottom-color:#8a6a2a;
+  font:bold 12px 'SimSun','宋体',sans-serif;cursor:pointer;
+  box-shadow:2px 2px 0 rgba(0,0,0,.35);
+}
+.mode-toggle:hover{background:#fffbe0;color:#000;}
+.mode-gate{
+  min-height:100vh;background:linear-gradient(180deg,#0a246a 0%,#1e4f95 55%,#3a72b8 100%);
+  display:flex;align-items:center;justify-content:center;padding:24px;
+  font-family:'WenQuanYi Bitmap Song','SimSun','宋体',serif;
+}
+.mg-box{
+  width:min(900px,100%);background:#fff;border:4px solid #ffb400;
+  box-shadow:0 14px 44px rgba(0,0,0,.45);padding:26px 30px 18px;color:#222;
+}
+.mg-kicker{color:#14569a;font-size:12px;letter-spacing:1px;margin-bottom:6px;}
+.mg-box h1{margin:0 0 8px;font:bold 30px/1.25 'SimSun','宋体',serif;color:#0a246a;letter-spacing:2px;}
+.mg-sub{margin:0 0 18px;color:#555;font-size:13px;line-height:21px;}
+.mg-cards{display:flex;gap:16px;align-items:stretch;}
+.mg-card{
+  position:relative;flex:1;display:block;text-align:left;padding:18px 18px 16px;
+  background:#f5f9ff;border:2px solid #7f9db9;cursor:pointer;color:#222;
+  font-family:'SimSun','宋体',serif;transition:transform .12s,border-color .12s,background .12s;
+}
+.mg-card:hover{background:#fff;border-color:#0a246a;transform:translateY(-2px);}
+.mg-card.current{background:#fffbe6;border-color:#ffb400;}
+.mg-tag{position:absolute;right:12px;top:12px;background:#d40000;color:#fff;font-size:11px;padding:2px 8px;line-height:17px;}
+.mg-tag.alt{background:#14569a;}
+.mg-card strong{display:block;font-size:23px;line-height:30px;color:#0a246a;margin-bottom:2px;}
+.mg-kicker2{display:block;color:#b00000;font-size:13px;font-weight:bold;margin-bottom:8px;}
+.mg-desc{display:block;font-size:13px;line-height:21px;color:#333;margin-bottom:12px;}
+.mg-meta{display:inline-block;background:#eef4ff;border:1px solid #b9cfe6;padding:3px 9px;color:#14569a;font-size:12px;line-height:18px;}
+.mg-foot{margin-top:16px;padding-top:10px;border-top:1px dashed #bbb;text-align:center;color:#777;font-size:12px;}
+
+/* ============ 搜索候选下拉 ============ */
+.qx-suggest{
+  position:fixed;z-index:3200;background:#fff;border:1px solid #7f9db9;
+  box-shadow:2px 3px 10px rgba(0,0,0,.25);font:13px/1.4 'SimSun','宋体',serif;
+  max-height:300px;overflow:auto;padding:2px 0;text-align:left;
+}
+.qx-suggest-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 10px;cursor:pointer;white-space:nowrap;}
+.qx-suggest-item:hover,.qx-suggest-item.active{background:#dbe8fb;}
+.qx-suggest-text{overflow:hidden;text-overflow:ellipsis;color:#111;}
+.qx-suggest-kind{flex:0 0 auto;color:#999;font-size:11px;}
+
+/* ============ 首页搜索框 / 剧情面板 ============ */
+.home-search{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  background:#eef4fa;border:1px solid #b9cfe6;padding:10px 14px;margin-bottom:12px;
+}
+.home-search img{width:108px;height:31px;display:block;}
+.home-search input{
+  flex:1;min-width:200px;height:30px;border:2px solid #7f9db9;padding:2px 8px;
+  font:13px 'SimSun','宋体',serif;outline:none;background:#fff;
+}
+.home-search button{
+  height:30px;padding:0 14px;border:2px solid #2f5f9e;background:#eef4ff;color:#003399;
+  font:bold 13px 'SimSun','宋体',serif;cursor:pointer;
+}
+.home-search button:hover{background:#fff;color:#b00000;}
+.sh-panel{
+  display:flex;gap:16px;flex-wrap:wrap;background:#fff;border:2px solid #2f5f9e;
+  padding:16px 18px;margin:12px 0 4px;
+}
+.sh-main{flex:1;min-width:260px;}
+.sh-side{
+  width:270px;max-width:100%;background:#f4f8ff;border-left:3px solid #7f9db9;
+  padding:10px 12px;color:#333;font-size:12px;line-height:21px;
+}
+.sh-ep-label{color:#777;font-size:12px;}
+.sh-ep-title{font:bold 32px/1.25 'SimSun','宋体',serif;color:#0a246a;margin:2px 0 6px;}
+.sh-progress{color:#333;margin-bottom:8px;}
+.sh-ep-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.sh-ep-btn{
+  display:inline-flex;flex-direction:column;align-items:flex-start;min-width:96px;
+  padding:7px 12px;border:2px solid #7f9db9;background:#eef4ff;color:#003399;
+  font:bold 13px/19px 'SimSun','宋体',serif;cursor:pointer;text-align:left;
+}
+.sh-ep-btn small{display:block;font-weight:normal;font-size:11px;color:#777;}
+.sh-ep-btn:hover{background:#fff;border-color:#2f5f9e;}
+.sh-ep-btn.current{background:#fffbe6;border-color:#ffb400;}
+.sh-ep-btn.locked{background:#f0f0f0;border-color:#ccc;color:#999;cursor:default;}
+.sh-ep-btn.locked small{color:#aaa;}
+.sh-reset{margin-top:10px;}
+.sh-reset button{background:none;border:0;padding:0;color:#b00000;text-decoration:underline;cursor:pointer;font:12px 'SimSun',serif;}
+
+/* ============ 未解锁页 / 解锁提示 ============ */
+.drawer-locked-row{
+  padding:5px 8px;color:#999;border-bottom:1px dotted #c9c3b2;
+  font:12px/17px 'SimSun','宋体',sans-serif;background:#f3f3f3;
+}
+.story-locked{
+  max-width:760px;margin:44px auto;background:#fff;border:2px solid #2f5f9e;
+  padding:28px 32px;font-family:'WenQuanYi Bitmap Song','SimSun','宋体',serif;
+  box-shadow:0 4px 18px rgba(0,0,0,.15);
+}
+.sl-kicker{color:#777;letter-spacing:1px;font-size:12px;}
+.sl-lock{display:inline-block;background:#d40000;color:#fff;padding:4px 14px;font-size:13px;margin:10px 0 4px;}
+.story-locked h2{margin:8px 0 12px;font-size:24px;line-height:32px;color:#0a246a;}
+.story-locked p{line-height:24px;margin:8px 0;}
+.sl-actions{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px;}
+.sl-tip{color:#999;font-size:12px;}
+#unlock-bar{
+  position:fixed;left:50%;bottom:58px;transform:translateX(-50%);z-index:1400;
+  display:flex;align-items:center;gap:12px;max-width:92vw;
+  background:#0a246a;color:#fff;padding:10px 14px;border:2px solid #ffb400;
+  box-shadow:0 4px 18px rgba(0,0,0,.45);font:13px/18px 'SimSun','宋体',serif;
+}
+#unlock-next{background:#ffb400;color:#000;border:0;padding:5px 10px;cursor:pointer;font:bold 12px 'SimSun',serif;}
+#unlock-close{background:transparent;color:#fff;border:0;font:18px/1 Tahoma,sans-serif;cursor:pointer;padding:0 2px;}
+
+@media (max-width:680px){
+  .mg-cards{flex-direction:column;}
+  .mode-toggle{right:112px;font-size:11px;padding:0 8px;}
+  .index-toggle{font-size:11px;padding:0 9px;}
+  .sh-side{width:100%;border-left:0;border-top:2px solid #7f9db9;}
+}
+
+/* ===== 搜索候选：陈志强.jpg 图片直链 ===== */
+.qx-suggest-url{display:inline-block;max-width:210px;margin-left:6px;color:#777;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+.qx-suggest-kind.dl{background:#fff0d6;color:#8a4b00;border-radius:3px;padding:0 4px}
+[data-chen-dl]{cursor:pointer}
+[data-chen-dl]:hover{outline:1px dotted #6a8fc7}
+
+/* ===== 迅雷5 新建下载任务（陈志强.jpg 原片细节） ===== */
+.qx-modal{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.38);font:12px/1.4 Tahoma,SimSun,serif}
+.thunder-win{width:540px;max-width:95vw;background:#ece9d8;border:2px solid #0a246a;border-radius:8px 8px 3px 3px;box-shadow:4px 5px 16px rgba(0,0,0,.5);overflow:hidden;color:#000}
+.thunder-title{height:27px;padding:0 4px 0 8px;display:flex;align-items:center;background:linear-gradient(#3a72ea,#0a246a);color:#fff;font:bold 12px/27px Tahoma,SimSun,sans-serif;letter-spacing:.3px;user-select:none}
+.thunder-title span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.thunder-x{width:21px;height:20px;padding:0;border:1px solid #fff;background:#d34a1e;color:#fff;font:bold 14px/16px Tahoma;cursor:pointer}
+.thunder-x:hover{background:#e85a2a}
+.thunder-body{padding:13px 14px 11px;background:#ece9d8}
+.thunder-row{display:flex;align-items:center;margin-bottom:7px}
+.thunder-row>label{width:150px;flex:0 0 150px;text-align:right;padding-right:6px;color:#111}
+.thunder-in{flex:1;min-width:0;height:22px;padding:0 4px;border:1px solid #7f9db9;background:#fff;font:12px SimSun,serif;color:#000;box-sizing:border-box}
+.thunder-sel{height:22px;padding:0 2px}
+.thunder-num{flex:0 0 66px}
+.thunder-radio{flex:1;color:#111}
+.thunder-note{margin:8px 0 3px 150px;padding:5px 8px;border:1px solid #e3d07d;background:#fffbe6;color:#5b4400;line-height:18px}
+.thunder-msg{min-height:18px;margin:2px 0 3px 150px;color:#b00000;font-weight:bold;line-height:17px}
+.thunder-foot{display:flex;align-items:center;gap:5px;margin-top:5px}
+.thunder-btn{min-width:74px;height:24px;padding:0 8px;border:1px solid #7f9db9;background:linear-gradient(#fff,#e3eaf7);font:12px SimSun,serif;color:#000;cursor:pointer;white-space:nowrap}
+.thunder-btn:hover:not(:disabled){background:#d8e6fb}
+.thunder-btn:disabled{color:#999;cursor:default}
+.thunder-fill{min-width:126px;margin-left:150px;color:#1a4f9c}
+.thunder-done{display:flex;align-items:center;gap:12px;padding:10px 4px 6px 10px}
+.thunder-fileicon{width:36px;height:40px;flex:0 0 36px;display:flex;align-items:center;justify-content:center;border-radius:3px;background:#1b5ccf;color:#fff;font:bold 18px/1 SimSun,serif}
+.thunder-fileinfo{flex:1;min-width:0}
+.thunder-bar{height:15px;margin-top:5px;border:1px solid #999;background:#fff;overflow:hidden}
+.thunder-bar i{display:block;width:0;height:100%;background:linear-gradient(#84e872,#21a213);transition:width .15s linear}
+.thunder-pct{margin-top:3px;color:#333}
+.thunder-done-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:10px}
+.chen-viewer{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.3)}
+.chen-viewer-win{width:300px;max-width:92vw;background:#ece9d8;border:2px solid #0a246a;border-radius:8px 8px 3px 3px;box-shadow:4px 5px 16px rgba(0,0,0,.55);overflow:hidden}
+.chen-viewer-body{padding:6px;background:#fff;display:flex;justify-content:center}
+.chen-viewer-body img{display:block;max-width:100%;max-height:58vh}
+.chen-viewer-cap{padding:5px 8px;background:#ece9d8;color:#333;font-size:11px}
+@media (max-width:600px){
+  .thunder-row>label{width:108px;flex:0 0 108px}
+  .thunder-note,.thunder-msg{margin-left:108px}
+  .thunder-fill{margin-left:0}
+  .thunder-foot{flex-wrap:wrap}
+}
